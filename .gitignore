@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+.claude/
+# Plaintext data never leaves this machine; only the encrypted bundle is committed.
+data/*.json
+!data/business.json

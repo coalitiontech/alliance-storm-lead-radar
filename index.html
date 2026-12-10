@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storm Lead Radar · Alliance Roofing (Wilson, NC)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Storm and permit lead dashboard for Alliance Roofing, built from public NOAA storm reports, NC parcel records and municipal permits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="assets/styles.css?v=18">
+</head>
+<body class="locked">
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <svg class="logo-svg" viewBox="0 0 712.4 215.6" role="img" aria-label="Alliance Roofing"><g><g><path class="lw" d="M35.8,206.9h-18.1l-2.8,8.3H0l18.6-51.1h16.4l18.6,51.1h-15s-2.8-8.3-2.8-8.3ZM32.3,196.1l-5.5-16.5-5.4,16.5h11Z"></path><path class="lw" d="M72.4,204.4h15.9v10.9h-30.1v-51.1h14.2v40.2h0Z"></path><path class="lw" d="M110.1,204.4h15.9v10.9h-30.1v-51.1h14.2v40.2h0Z"></path><path class="lw" d="M145.7,164.2v51.1h-14.2v-51.1h14.2Z"></path><path class="lw" d="M188.1,206.9h-18.1l-2.8,8.3h-14.9l18.6-51.1h16.4l18.6,51.1h-15l-2.8-8.3ZM184.6,196.1l-5.5-16.5-5.4,16.5h10.9Z"></path><path class="lw" d="M257.9,215.3h-14.2l-18.9-28.6v28.6h-14.2v-51.1h14.2l18.9,28.9v-28.9h14.2v51.1h0Z"></path><path class="lw" d="M268.5,176.2c2.1-3.9,5.1-7,9-9.2,3.9-2.2,8.3-3.3,13.3-3.3s11.8,1.7,16.1,5.1,7.2,8,8.4,13.9h-15.3c-.9-1.9-2.2-3.4-3.8-4.4-1.6-1-3.5-1.5-5.6-1.5-3.3,0-5.9,1.2-7.9,3.5s-2.9,5.5-2.9,9.4,1,7.1,2.9,9.5c2,2.4,4.6,3.5,7.9,3.5s4-.5,5.6-1.5c1.6-1,2.9-2.5,3.8-4.4h15.3c-1.3,5.9-4.1,10.5-8.4,13.9s-9.7,5.1-16.1,5.1-9.5-1.1-13.3-3.3c-3.9-2.2-6.9-5.3-9-9.2-2.1-3.9-3.2-8.4-3.2-13.5s1-9.5,3.2-13.4h0Z"></path><path class="lw" d="M337.2,175.6v8.3h16.3v10.8h-16.3v9.2h18.5v11.4h-32.7v-51.1h32.7v11.4h-18.5Z"></path></g><g><path class="lw" d="M411.7,215.1l-10.1-18.7h-1.5v18.7h-14.1v-50.7h22.2c4.1,0,7.5.7,10.4,2.1,2.8,1.4,5,3.4,6.4,5.8s2.2,5.2,2.2,8.3-1,6.5-2.8,9.1c-1.9,2.6-4.7,4.5-8.3,5.6l11.4,19.8h-15.8,0ZM400.1,186.8h7c1.9,0,3.4-.4,4.3-1.4,1-.9,1.4-2.2,1.4-4s-.5-2.9-1.5-3.9c-1-.9-2.4-1.4-4.3-1.4h-7v10.6h0Z"></path><path class="lw" d="M444.8,212.3c-4-2.2-7.1-5.3-9.5-9.3-2.3-4-3.5-8.4-3.5-13.4s1.2-9.5,3.5-13.4c2.3-4,5.5-7,9.5-9.2,4-2.2,8.3-3.3,13.1-3.3s9.2,1.1,13.1,3.3c4,2.2,7.1,5.3,9.4,9.2,2.3,4,3.5,8.4,3.5,13.4s-1.1,9.5-3.5,13.4-5.4,7.1-9.4,9.3-8.3,3.3-13.1,3.3-9.1-1.1-13.1-3.3h0ZM466.4,199c2.1-2.4,3.1-5.5,3.1-9.4s-1-7.2-3.1-9.5c-2.1-2.3-4.9-3.5-8.5-3.5s-6.5,1.2-8.6,3.5-3.1,5.5-3.1,9.5,1,7.1,3.1,9.5,4.9,3.5,8.6,3.5,6.4-1.2,8.5-3.5h0Z"></path><path class="lw" d="M501.4,212.3c-4-2.2-7.1-5.3-9.5-9.3-2.3-4-3.5-8.4-3.5-13.4s1.2-9.5,3.5-13.4c2.3-4,5.5-7,9.5-9.2,4-2.2,8.3-3.3,13.1-3.3s9.2,1.1,13.1,3.3c4,2.2,7.1,5.3,9.4,9.2,2.3,4,3.5,8.4,3.5,13.4s-1.2,9.5-3.5,13.4-5.4,7.1-9.4,9.3-8.3,3.3-13.1,3.3-9.1-1.1-13.1-3.3h0ZM523,199c2.1-2.4,3.1-5.5,3.1-9.4s-1-7.2-3.1-9.5c-2.1-2.3-4.9-3.5-8.5-3.5s-6.5,1.2-8.6,3.5-3.1,5.5-3.1,9.5,1,7.1,3.1,9.5,4.9,3.5,8.6,3.5,6.4-1.2,8.5-3.5h0Z"></path><path class="lw" d="M581.2,164.4v11.2h-20.3v8.9h15v10.7h-15v19.9h-14.1v-50.7h34.4Z"></path><path class="lw" d="M601.2,164.4v50.7h-14.1v-50.7h14.1Z"></path><path class="lw" d="M656.3,215.1h-14.1l-18.8-28.3v28.3h-14.1v-50.7h14.1l18.8,28.7v-28.7h14.1v50.7Z"></path><path class="lw" d="M696.7,181.1c-.8-1.3-1.9-2.4-3.3-3.1-1.4-.7-3.1-1.1-5-1.1-3.5,0-6.3,1.1-8.4,3.4s-3.1,5.4-3.1,9.3,1.1,7.7,3.3,10c2.2,2.3,5.4,3.4,9.5,3.4s8.5-2.2,10.6-6.7h-14.2v-10.1h26.3v13.7c-1.1,2.7-2.7,5.2-4.8,7.6s-4.8,4.3-8.1,5.8-7,2.3-11.2,2.3-9.6-1.1-13.5-3.3c-3.9-2.2-6.9-5.2-9.1-9.1s-3.2-8.4-3.2-13.4,1.1-9.4,3.2-13.3,5.1-6.9,9-9.1c3.9-2.2,8.4-3.3,13.5-3.3s11.7,1.5,15.8,4.6c4.2,3.1,6.8,7.3,7.8,12.6h-15.2Z"></path></g></g><g><polygon class="lb" points="393.5 37.2 381.2 49.8 355.6 24.2 293.2 86.7 281.4 74.9 356.4 0 393.5 37.2"></polygon><polygon class="lg" points="431 74.7 356.1 149.6 319.3 112.8 330.7 101.1 356.3 126.7 419.7 63.3 431 74.7"></polygon><rect class="lb" x="306.2" y="22.2" width="18" height="29.1"></rect><rect class="lw" x="338.3" y="56.7" width="17" height="17"></rect><rect class="lw" x="338.3" y="75.7" width="17" height="17"></rect><rect class="lw" x="357.3" y="56.7" width="17" height="17"></rect><rect class="lw" x="357.3" y="75.7" width="17" height="17"></rect></g></svg>
+    <h1>Storm Lead Radar</h1>
+    <p class="muted">Private demo. Enter the password to continue.</p>
+    <label for="gatePw" class="sr">Password</label>
+    <input id="gatePw" type="password" placeholder="Password" required autofocus>
+    <button class="primary" type="submit" id="gateBtn">Unlock dashboard</button>
+    <p class="gate-err" id="gateErr" role="alert"></p>
+  </form>
+</div>
+<header class="top">
+  <div class="brand">
+    <svg class="logo-svg" viewBox="0 0 712.4 215.6" role="img" aria-label="Alliance Roofing"><g><g><path class="lw" d="M35.8,206.9h-18.1l-2.8,8.3H0l18.6-51.1h16.4l18.6,51.1h-15s-2.8-8.3-2.8-8.3ZM32.3,196.1l-5.5-16.5-5.4,16.5h11Z"></path><path class="lw" d="M72.4,204.4h15.9v10.9h-30.1v-51.1h14.2v40.2h0Z"></path><path class="lw" d="M110.1,204.4h15.9v10.9h-30.1v-51.1h14.2v40.2h0Z"></path><path class="lw" d="M145.7,164.2v51.1h-14.2v-51.1h14.2Z"></path><path class="lw" d="M188.1,206.9h-18.1l-2.8,8.3h-14.9l18.6-51.1h16.4l18.6,51.1h-15l-2.8-8.3ZM184.6,196.1l-5.5-16.5-5.4,16.5h10.9Z"></path><path class="lw" d="M257.9,215.3h-14.2l-18.9-28.6v28.6h-14.2v-51.1h14.2l18.9,28.9v-28.9h14.2v51.1h0Z"></path><path class="lw" d="M268.5,176.2c2.1-3.9,5.1-7,9-9.2,3.9-2.2,8.3-3.3,13.3-3.3s11.8,1.7,16.1,5.1,7.2,8,8.4,13.9h-15.3c-.9-1.9-2.2-3.4-3.8-4.4-1.6-1-3.5-1.5-5.6-1.5-3.3,0-5.9,1.2-7.9,3.5s-2.9,5.5-2.9,9.4,1,7.1,2.9,9.5c2,2.4,4.6,3.5,7.9,3.5s4-.5,5.6-1.5c1.6-1,2.9-2.5,3.8-4.4h15.3c-1.3,5.9-4.1,10.5-8.4,13.9s-9.7,5.1-16.1,5.1-9.5-1.1-13.3-3.3c-3.9-2.2-6.9-5.3-9-9.2-2.1-3.9-3.2-8.4-3.2-13.5s1-9.5,3.2-13.4h0Z"></path><path class="lw" d="M337.2,175.6v8.3h16.3v10.8h-16.3v9.2h18.5v11.4h-32.7v-51.1h32.7v11.4h-18.5Z"></path></g><g><path class="lw" d="M411.7,215.1l-10.1-18.7h-1.5v18.7h-14.1v-50.7h22.2c4.1,0,7.5.7,10.4,2.1,2.8,1.4,5,3.4,6.4,5.8s2.2,5.2,2.2,8.3-1,6.5-2.8,9.1c-1.9,2.6-4.7,4.5-8.3,5.6l11.4,19.8h-15.8,0ZM400.1,186.8h7c1.9,0,3.4-.4,4.3-1.4,1-.9,1.4-2.2,1.4-4s-.5-2.9-1.5-3.9c-1-.9-2.4-1.4-4.3-1.4h-7v10.6h0Z"></path><path class="lw" d="M444.8,212.3c-4-2.2-7.1-5.3-9.5-9.3-2.3-4-3.5-8.4-3.5-13.4s1.2-9.5,3.5-13.4c2.3-4,5.5-7,9.5-9.2,4-2.2,8.3-3.3,13.1-3.3s9.2,1.1,13.1,3.3c4,2.2,7.1,5.3,9.4,9.2,2.3,4,3.5,8.4,3.5,13.4s-1.1,9.5-3.5,13.4-5.4,7.1-9.4,9.3-8.3,3.3-13.1,3.3-9.1-1.1-13.1-3.3h0ZM466.4,199c2.1-2.4,3.1-5.5,3.1-9.4s-1-7.2-3.1-9.5c-2.1-2.3-4.9-3.5-8.5-3.5s-6.5,1.2-8.6,3.5-3.1,5.5-3.1,9.5,1,7.1,3.1,9.5,4.9,3.5,8.6,3.5,6.4-1.2,8.5-3.5h0Z"></path><path class="lw" d="M501.4,212.3c-4-2.2-7.1-5.3-9.5-9.3-2.3-4-3.5-8.4-3.5-13.4s1.2-9.5,3.5-13.4c2.3-4,5.5-7,9.5-9.2,4-2.2,8.3-3.3,13.1-3.3s9.2,1.1,13.1,3.3c4,2.2,7.1,5.3,9.4,9.2,2.3,4,3.5,8.4,3.5,13.4s-1.2,9.5-3.5,13.4-5.4,7.1-9.4,9.3-8.3,3.3-13.1,3.3-9.1-1.1-13.1-3.3h0ZM523,199c2.1-2.4,3.1-5.5,3.1-9.4s-1-7.2-3.1-9.5c-2.1-2.3-4.9-3.5-8.5-3.5s-6.5,1.2-8.6,3.5-3.1,5.5-3.1,9.5,1,7.1,3.1,9.5,4.9,3.5,8.6,3.5,6.4-1.2,8.5-3.5h0Z"></path><path class="lw" d="M581.2,164.4v11.2h-20.3v8.9h15v10.7h-15v19.9h-14.1v-50.7h34.4Z"></path><path class="lw" d="M601.2,164.4v50.7h-14.1v-50.7h14.1Z"></path><path class="lw" d="M656.3,215.1h-14.1l-18.8-28.3v28.3h-14.1v-50.7h14.1l18.8,28.7v-28.7h14.1v50.7Z"></path><path class="lw" d="M696.7,181.1c-.8-1.3-1.9-2.4-3.3-3.1-1.4-.7-3.1-1.1-5-1.1-3.5,0-6.3,1.1-8.4,3.4s-3.1,5.4-3.1,9.3,1.1,7.7,3.3,10c2.2,2.3,5.4,3.4,9.5,3.4s8.5-2.2,10.6-6.7h-14.2v-10.1h26.3v13.7c-1.1,2.7-2.7,5.2-4.8,7.6s-4.8,4.3-8.1,5.8-7,2.3-11.2,2.3-9.6-1.1-13.5-3.3c-3.9-2.2-6.9-5.2-9.1-9.1s-3.2-8.4-3.2-13.4,1.1-9.4,3.2-13.3,5.1-6.9,9-9.1c3.9-2.2,8.4-3.3,13.5-3.3s11.7,1.5,15.8,4.6c4.2,3.1,6.8,7.3,7.8,12.6h-15.2Z"></path></g></g><g><polygon class="lb" points="393.5 37.2 381.2 49.8 355.6 24.2 293.2 86.7 281.4 74.9 356.4 0 393.5 37.2"></polygon><polygon class="lg" points="431 74.7 356.1 149.6 319.3 112.8 330.7 101.1 356.3 126.7 419.7 63.3 431 74.7"></polygon><rect class="lb" x="306.2" y="22.2" width="18" height="29.1"></rect><rect class="lw" x="338.3" y="56.7" width="17" height="17"></rect><rect class="lw" x="338.3" y="75.7" width="17" height="17"></rect><rect class="lw" x="357.3" y="56.7" width="17" height="17"></rect><rect class="lw" x="357.3" y="75.7" width="17" height="17"></rect></g></svg>
+    <span class="divider" aria-hidden="true"></span>
+    <h1>Storm Lead Radar</h1>
+    <p class="sub">Wilson, NC · built from public records</p>
+  </div>
+  <div class="top-meta">
+    <span id="updated">Loading data…</span>
+    <button id="themeBtn" class="ghost" type="button">Dark mode</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+  <button role="tab" data-tab="leads">Property leads</button>
+  <button role="tab" data-tab="storms">Storm reports</button>
+  <button role="tab" data-tab="warnings">Warning history</button>
+  <button role="tab" data-tab="permits">Permit intel</button>
+  <button role="tab" data-tab="client">Client profile</button>
+  <button role="tab" data-tab="method">Sources &amp; method</button>
+</nav>
+
+<section class="filters" id="filters" aria-label="Filters">
+  <label>Dates
+    <select id="fDate">
+      <option value="0" selected id="fDateAll">Oct 7 – Nov 6, 2026</option>
+      <option value="custom">Custom range</option>
+    </select>
+  </label>
+  <label class="range" hidden>From
+    <input id="fFrom" type="date" min="2026-10-07" max="2026-11-06">
+  </label>
+  <label class="range" hidden>To
+    <input id="fTo" type="date" min="2026-10-07" max="2026-11-06">
+  </label>
+  <label>Lead quality
+    <select id="fTier"><option value="">All tiers</option><option>Hot</option><option>Warm</option><option>Cool</option></select>
+  </label>
+  <label>Property
+    <select id="fType"><option value="">Residential + commercial</option><option>Residential</option><option>Commercial</option></select>
+  </label>
+  <label>Storm type
+    <select id="fKind"><option value="">All</option><option>Hail</option><option>Wind</option><option>Tornado</option></select>
+  </label>
+  <label>Lead source
+    <select id="fBasis"><option value="">Reports + warnings</option><option value="Confirmed report">Confirmed storm report</option><option value="Warning only">Warning only (no report)</option></select>
+  </label>
+  <label>Area
+    <select id="fTown"><option value="">All service towns</option></select>
+  </label>
+  <label class="grow">Search
+    <input id="fSearch" type="search" placeholder="Address, owner, parcel, contractor…">
+  </label>
+  <button id="resetBtn" class="ghost" type="button">Reset</button>
+</section>
+
+<main>
+  <!-- OVERVIEW -->
+  <section class="panel active" id="tab-overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card map-card">
+        <div class="card-head"><h2>Storm reports and leads</h2>
+          <div class="legend" id="mapLegend"></div></div>
+        <div id="map" role="img" aria-label="Map of storm reports and property leads"></div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <div class="card-head"><h2>Top leads</h2><button class="link" data-goto="leads">View all</button></div>
+          <ol class="toplist" id="topLeads"></ol>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Latest storm reports</h2><button class="link" data-goto="storms">View all</button></div>
+          <ol class="toplist" id="topStorms"></ol>
+        </div>
+      </div>
+    </div>
+    <div class="grid2 eq">
+      <div class="card">
+        <div class="card-head"><h2>Storm reports by month</h2><div class="legend" id="monthLegend"></div></div>
+        <div id="monthChart" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Leads by service town</h2><span class="muted small" id="townNote"></span></div>
+        <div id="townChart" class="chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADS -->
+  <section class="panel" id="tab-leads">
+    <div class="card">
+      <div class="card-head">
+        <h2>Property leads <span class="muted" id="leadCount"></span></h2>
+        <div class="actions">
+          <button id="exportLeads" type="button">Export CSV</button>
+        </div>
+      </div>
+      <p class="muted small">Every structure within the damage radius of a confirmed hail, tornado or damaging-wind report. Scores combine storm severity, distance, recency, building age and value. Click a row for full details and outreach drafts.</p>
+      <div class="table-wrap"><table class="data" id="leadTable"></table></div>
+      <div class="pager" id="leadPager"></div>
+    </div>
+  </section>
+
+  <!-- STORMS -->
+  <section class="panel" id="tab-storms">
+    <div class="card">
+      <div class="card-head"><h2>Qualifying storm reports <span class="muted" id="stormCount"></span></h2>
+        <div class="actions"><button id="exportStorms" type="button">Export CSV</button></div></div>
+      <p class="muted small">NWS-confirmed reports within 10 miles of an Alliance service town: hail ≥ 0.75″, gusts ≥ 58 mph, wind damage, tornadoes.</p>
+      <div class="table-wrap"><table class="data" id="stormTable"></table></div>
+      <div class="pager" id="stormPager"></div>
+    </div>
+  </section>
+
+  <!-- WARNINGS -->
+  <section class="panel" id="tab-warnings">
+    <div class="card">
+      <div class="card-head"><h2>NWS warning history <span class="muted" id="warnCount"></span></h2>
+        <div class="actions"><button id="exportWarnings" type="button">Export CSV</button></div></div>
+      <p class="muted small">Severe thunderstorm, tornado, high/extreme wind, tropical storm, hurricane and ice storm warnings, plus wind advisories, that covered an Alliance service town. A warning is <b>confirmed</b> when a storm report was filed inside it. Warnings with no report become lower-scored <b>warning-only leads</b>, which fill gaps where nobody reported damage. Turn on "NWS warning polygons" in the map's layer menu to see the warned areas.</p>
+      <div class="table-wrap"><table class="data" id="warnTable"></table></div>
+      <div class="pager" id="warnPager"></div>
+    </div>
+  </section>
+
+  <!-- PERMITS -->
+  <section class="panel" id="tab-permits">
+    <div class="card">
+      <div class="card-head"><h2>Permit intel <span class="muted" id="permitCount"></span></h2>
+        <div class="actions"><button id="exportPermits" type="button">Export CSV</button></div></div>
+      <p class="muted small">Roof, exterior and storm-repair permits issued by the City of Raleigh between Oct 7 and Nov 6, 2026. Permits that already list a contractor are capped at Cool, since the job is taken; they stay here for competitor and neighbor intel. Owner-permitted jobs (no contractor) are the open bids. Wilson, Rocky Mount and Greenville permits aren't published as open data, so the connector for those is listed under Sources.</p>
+      <div class="kpis small" id="permitKpis"></div>
+      <div class="table-wrap"><table class="data" id="permitTable"></table></div>
+      <div class="pager" id="permitPager"></div>
+    </div>
+  </section>
+
+
+  <!-- CLIENT -->
+  <section class="panel" id="tab-client">
+    <div class="grid2 eq" id="client"></div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="panel" id="tab-method">
+    <div class="grid2 eq" id="method"></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-inner">
+    <button class="close ghost" id="drawerClose" type="button" >Close</button>
+    <div id="drawerBody"></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div id="tip" class="tip" role="tooltip"></div>
+
+<footer class="foot">
+  <span>Public-record data: NOAA/NWS, NC OneMap, City of Raleigh. Lead scores are estimates. Inspect before quoting.</span>
+  <span>Built by Coalition Technologies as a prototype for Alliance Roofing.</span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="assets/app.js?v=18"></script>
+</body>
+</html>
